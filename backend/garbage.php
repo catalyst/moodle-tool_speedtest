@@ -13,12 +13,21 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
-// Disable Compression
 
+/**
+ * Serves random data for the LibreSpeed download test.
+ *
+ * @package    tool_speedtest
+ * @copyright  Federico Dossena (LibreSpeed)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+// Disable compression.
+// phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalGlobalState -- Do not bootstrap Moodle for timing requests.
 @ini_set('zlib.output_compression', 'Off');
 @ini_set('output_buffering', 'Off');
 @ini_set('output_handler', '');
-// Headers
+// Response headers.
 header('HTTP/1.1 200 OK');
 if (isset($_GET["cors"])) {
     header('Access-Control-Allow-Origin: *');
@@ -29,13 +38,13 @@ header('Content-Description: File Transfer');
 header('Content-Type: application/octet-stream');
 header('Content-Disposition: attachment; filename=random.dat');
 header('Content-Transfer-Encoding: binary');
-// Never cache me
+// Prevent caching.
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, s-maxage=0');
 header('Cache-Control: post-check=0, pre-check=0', false);
 header('Pragma: no-cache');
-// Generate data
+// Generate data.
 $data = openssl_random_pseudo_bytes(1048576);
-// Deliver chunks of 1048576 bytes
+// Deliver chunks of 1048576 bytes.
 $chunks = isset($_GET['ckSize']) ? intval($_GET['ckSize']) : 4;
 if (empty($chunks)) {
     $chunks = 4;

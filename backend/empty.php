@@ -14,6 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
+/**
+ * Lightweight upload and ping endpoint for LibreSpeed.
+ *
+ * @package    tool_speedtest
+ * @copyright  Federico Dossena (LibreSpeed)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+// phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalGlobalState -- Do not bootstrap Moodle for timing requests.
 header("HTTP/1.1 200 OK");
 if (isset($_GET["cors"])) {
     header('Access-Control-Allow-Origin: *');
