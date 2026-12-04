@@ -14,4 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-$IPINFO_APIKEY = ""; // put your token between the quotes if you have one
+/**
+ * Optional IPinfo token for the standalone LibreSpeed backend.
+ *
+ * @package    tool_speedtest
+ * @copyright  Federico Dossena (LibreSpeed)
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+// Set your IPinfo token here if you have one.
+// phpcs:ignore moodle.Files.MoodleInternal.MoodleInternalGlobalState, moodle.NamingConventions.ValidVariableName -- LibreSpeed configuration.
+$IPINFO_APIKEY = "";
