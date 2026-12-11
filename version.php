@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026010402;
-$plugin->release   = 2026010402; // Match release exactly to version.
+$plugin->version   = 2026010403;
+$plugin->release   = 2026010403; // Match release exactly to version.
 $plugin->requires  = 2025100600; // Support going back to 5.2.
 $plugin->component = 'tool_speedtest';
 $plugin->maturity  = MATURITY_STABLE;
