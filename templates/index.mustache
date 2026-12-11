@@ -54,40 +54,13 @@ s.onupdate = function(data){
     I( "jitText").textContent = renderNumber(data.jitterStatus);
 }
 
-s.onend = function(aborted) {
-    var button = I("startStopBtn");
-    if (aborted) {
-        button.className = "btn btn-primary";
-    } else {
-        button.className = "btn btn-success";
-    }
-    button.innerHTML = button.dataset.start;
-}
-
-function startStop(){ // Start/stop button pressed.
-    if (s.getState() == 3) {
-        // Speedtest is running, abort.
-        s.abort();
-    } else {
-        // Test is not running, begin.
-        s.start();
-        var button = I("startStopBtn");
-        button.className = "btn btn-primary btn-warning";
-        button.innerHTML = '<div class="spinner-border spinner-border-sm" role="status"></div> ' + button.dataset.abort;
-    }
-}
-
 function I(id) {
     return document.getElementById(id);
 }
+
+s.start();
 </script>
 <div id="test">
-    <div>
-        <button id="startStopBtn" class="btn btn-primary" onclick="startStop()"
- data-start="{{#str}} testrerun, tool_speedtest {{/str}}"
- data-abort="{{#str}} testabort, tool_speedtest {{/str}}"
-    >{{#str}} teststart, tool_speedtest {{/str}}</button>
-    </div>
     <div class="testGroup">
         <div class="testArea">
             <div class="testName">{{#str}} download, tool_speedtest {{/str}}</div>
