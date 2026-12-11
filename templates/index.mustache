@@ -43,6 +43,13 @@ function renderNumber(number) {
 }
 
 s.onupdate = function(data){
+    // States: 1 download, 2 ping and jitter, 3 upload.
+    var active = {dlArea: 1, pingArea: 2, jitArea: 2, ulArea: 3};
+    Object.keys(active).forEach(function(id) {
+        var testing = data.testState == active[id];
+        I(id).classList.toggle("testing", testing);
+        I(id).querySelector(".spinner-border").classList.toggle("d-none", !testing);
+    });
     if (data.testState == 5) {
         // Speedtest is aborted, leave info intact.
         return;
@@ -61,26 +68,26 @@ function I(id) {
 s.start();
 </script>
 <div id="test">
-    <div class="testGroup">
-        <div class="testArea">
-            <div class="testName">{{#str}} download, tool_speedtest {{/str}}</div>
+    <div class="testGroup testPrimary">
+        <div class="testArea" id="dlArea">
+            <div class="testName">{{#str}} download, tool_speedtest {{/str}} <span class="spinner-border spinner-border-sm d-none" role="status"></span></div>
             <div id="dlText" class="meterText"></div>
-            <div class="unit">Mbps</div>
-        </div>
-        <div class="testArea">
-            <div class="testName">{{#str}} upload, tool_speedtest {{/str}}</div>
-            <div id="ulText" class="meterText"></div>
             <div class="unit">Mbps</div>
         </div>
     </div>
     <div class="testGroup">
-        <div class="testArea">
-            <div class="testName">{{#str}} ping, tool_speedtest {{/str}}</div>
+        <div class="testArea" id="ulArea">
+            <div class="testName">{{#str}} upload, tool_speedtest {{/str}} <span class="spinner-border spinner-border-sm d-none" role="status"></span></div>
+            <div id="ulText" class="meterText"></div>
+            <div class="unit">Mbps</div>
+        </div>
+        <div class="testArea" id="pingArea">
+            <div class="testName">{{#str}} ping, tool_speedtest {{/str}} <span class="spinner-border spinner-border-sm d-none" role="status"></span></div>
             <div id="pingText" class="meterText"></div>
             <div class="unit">ms</div>
         </div>
-        <div class="testArea">
-            <div class="testName">{{#str}} jitter, tool_speedtest {{/str}}</div>
+        <div class="testArea" id="jitArea">
+            <div class="testName">{{#str}} jitter, tool_speedtest {{/str}} <span class="spinner-border spinner-border-sm d-none" role="status"></span></div>
             <div id="jitText" class="meterText"></div>
             <div class="unit">ms</div>
         </div>

@@ -46,3 +46,35 @@ div.testGroup{
         margin: 0 auto;
     }
 }
+div.testPrimary {
+    display: block;
+    font-size: 3em;
+    margin-bottom: 0.5em;
+}
+div.testArea.testing div.meterText {
+    animation: testpulse 1s ease-in-out infinite;
+}
+div.testName {
+    white-space: nowrap;
+}
+@keyframes testpulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    div.testArea.testing div.meterText {
+        animation: none;
+    }
+}
+div.testName .spinner-border {
+    width: 0.7em;
+    height: 0.7em;
+    margin-left: 0.3em;
+    vertical-align: baseline;
+    position: relative;
+    top: 0.05em;
+    border-width: 0.12em;
+    border-color: rgba(128, 128, 128, 0.3);
+    border-top-color: currentColor;
+}

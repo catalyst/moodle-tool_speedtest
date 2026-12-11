@@ -9,3 +9,5 @@
 ### Changed
 
 - Start the speed test automatically and remove the start/stop button.
+- Show the download speed as the most prominent.
+- Animate each measurement while it is being tested.
